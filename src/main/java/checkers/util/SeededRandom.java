@@ -9,6 +9,8 @@ import java.util.concurrent.atomic.AtomicLong;
  * шагов состояние восстанавливается без потерь (нужно для сохранения партии).
  */
 public final class SeededRandom extends Random {
+    private static final long serialVersionUID = 1L;
+
     private final long seed;
     private final AtomicLong steps = new AtomicLong();
 
