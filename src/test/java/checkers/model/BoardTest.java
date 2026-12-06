@@ -39,7 +39,7 @@ class BoardTest {
     void fromRowsValidates() {
         assertThrows(IllegalArgumentException.class, () -> Board.fromRows(List.of("..", ".")));
         assertThrows(IllegalArgumentException.class, () -> Board.fromRows(List.of("x.", "..")));
-        assertThrows(IllegalArgumentException.class, () -> Board.fromRows(List.of(".w", "..")));
+        assertThrows(IllegalArgumentException.class, () -> Board.fromRows(List.of("w.", "..")));
     }
 
     @Test

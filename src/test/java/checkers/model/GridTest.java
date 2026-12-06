@@ -39,8 +39,8 @@ class GridTest {
         grid.set(new Square(0, 0), 1);
         Grid<Integer> copy = grid.copy();
         copy.set(new Square(0, 0), 2);
-        assertEquals(1, grid.get(new Square(0, 0)));
-        assertEquals(2, copy.get(new Square(0, 0)));
+        assertEquals(Integer.valueOf(1), grid.get(new Square(0, 0)));
+        assertEquals(Integer.valueOf(2), copy.get(new Square(0, 0)));
     }
 
     @Test
