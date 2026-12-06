@@ -43,7 +43,7 @@ public record Move(List<Square> path, List<Square> captured, boolean promotes) {
     }
 
     /**
-     * {@code true}, если ход — взятие.
+     * Проверяет, верно ли, что ход — взятие.
      *
      * @return {@code true}, если ход — взятие
      */

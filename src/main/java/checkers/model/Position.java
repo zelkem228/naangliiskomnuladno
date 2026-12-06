@@ -46,7 +46,7 @@ public final class Position {
     }
 
     /**
-     * {@code true}, если клетка на доске.
+     * Проверяет, верно ли, что клетка на доске.
      *
      * @param square клетка
      * @return {@code true}, если клетка на доске
