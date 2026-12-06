@@ -1,6 +1,7 @@
 package checkers.bot;
 
 import checkers.game.Game;
+import checkers.model.Color;
 import checkers.model.Move;
 import checkers.model.Piece;
 import checkers.model.Position;
@@ -129,7 +130,7 @@ public class MinimaxBot implements Bot {
         if (piece == null) {
             return 0;
         }
-        int advance = piece.color() == checkers.model.Color.WHITE ? square.row() : position.size() - 1 - square.row();
+        int advance = piece.color() == Color.WHITE ? square.row() : position.size() - 1 - square.row();
         int value = piece.isKing() ? 300 : 100 + 2 * advance;
         return piece.color() == position.side() ? value : -value;
     }
