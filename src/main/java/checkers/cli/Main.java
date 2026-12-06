@@ -10,12 +10,14 @@ public final class Main {
     }
 
     /**
-     * Запускает консольное приложение и завершает программу с его кодом возврата.
+     * Запускает консольное приложение; при ошибке завершает программу с ненулевым кодом.
      *
      * @param args аргументы, см. {@link ConsoleApp#run(String[])}
      */
     public static void main(String[] args) {
         int code = new ConsoleApp(new Scanner(System.in), System.out).run(args);
-        System.exit(code);
+        if (code != 0) {
+            System.exit(code); // при успехе просто выходим из main, чтобы не обрывать Maven (exec:java)
+        }
     }
 }
