@@ -189,9 +189,13 @@ public final class Game {
      *
      * @param text запись хода, см. {@link #findMove(String)}
      * @return события хода
+     * @throws IllegalStateException  если партия уже окончена
      * @throws IllegalMoveException если такого допустимого хода нет
      */
     public List<GameEvent> play(String text) {
+        if (isOver()) {
+            throw new IllegalStateException("Партия уже окончена: " + result);
+        }
         Move move = findMove(text).orElseThrow(() -> new IllegalMoveException("Недопустимый ход: " + text));
         return play(move);
     }
