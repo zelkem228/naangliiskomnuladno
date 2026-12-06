@@ -42,4 +42,13 @@ public sealed interface GameEvent {
      */
     record GameFinished(Result result, EndReason reason) implements GameEvent {
     }
+
+    /**
+     * Ход отменён.
+     *
+     * @param side сторона, ход которой отменили (она снова должна ходить)
+     * @param move отменённый ход
+     */
+    record MoveUndone(Color side, Move move) implements GameEvent {
+    }
 }

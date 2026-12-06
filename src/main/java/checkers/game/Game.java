@@ -11,8 +11,10 @@ import checkers.model.Square;
 import checkers.rules.RuleSet;
 import checkers.util.SeededRandom;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,14 +24,21 @@ import java.util.Optional;
  * Партия: позиция, журнал ходов, счётчики для ничьей и итог.
  * Класс ничего не печатает: {@link #play(Move)} возвращает список событий,
  * а состояние можно прочитать методами доступа.
+ * Отмену хода обеспечивает паттерн «Снимок» (Memento): перед каждым ходом партия
+ * запоминает {@link Snapshot}, а {@link #undo()} возвращает последний.
  * Объект не потокобезопасен: одну партию ведёт один поток.
  */
 public final class Game {
+    /** Снимок состояния до хода: всё, что ход может изменить, кроме журнала. */
+    private record Snapshot(Position position, int quietPlies, Result result, EndReason reason) {
+    }
+
     private final RuleSet rules;
     private final Position start;
     private final SeededRandom random;
     private final List<Move> journal = new ArrayList<>();
     private final Map<String, Integer> seen = new HashMap<>();
+    private final Deque<Snapshot> history = new ArrayDeque<>();
     private Position position;
     private List<Move> legal;
     private int quietPlies;
@@ -216,6 +225,7 @@ public final class Game {
             throw new IllegalMoveException("Недопустимый ход: " + move);
         }
         Color mover = position.side();
+        history.push(new Snapshot(position, quietPlies, result, reason));
         List<GameEvent> events = new ArrayList<>();
         events.add(new GameEvent.MoveMade(mover, move));
         for (Square victim : move.captured()) {
@@ -232,6 +242,28 @@ public final class Game {
         legal = rules.legalMoves(position);
         evaluateEnd().ifPresent(events::add);
         return events;
+    }
+
+    /**
+     * Отменяет последний ход (в том числе ход, которым закончилась партия).
+     * Генератор случайных чисел не откатывается.
+     *
+     * @return событие {@link GameEvent.MoveUndone}
+     * @throws IllegalStateException если ходов ещё не было
+     */
+    public List<GameEvent> undo() {
+        if (history.isEmpty()) {
+            throw new IllegalStateException("Нет ходов для отмены");
+        }
+        Move undone = journal.remove(journal.size() - 1);
+        seen.computeIfPresent(position.key(), (key, count) -> count == 1 ? null : count - 1);
+        Snapshot snapshot = history.pop();
+        position = snapshot.position();
+        quietPlies = snapshot.quietPlies();
+        result = snapshot.result();
+        reason = snapshot.reason();
+        legal = rules.legalMoves(position);
+        return List.of(new GameEvent.MoveUndone(position.side(), undone));
     }
 
     private Optional<GameEvent.GameFinished> evaluateEnd() {
