@@ -2,11 +2,14 @@ package checkers.cli;
 
 import checkers.model.Color;
 import checkers.model.EndReason;
+import checkers.bot.Tournament;
 import checkers.model.GameEvent;
 import checkers.model.Piece;
 import checkers.model.Position;
 import checkers.model.Result;
 import checkers.model.Square;
+
+import java.util.List;
 
 /**
  * Превращает позиции и события механики в текст. Весь вывод партии находится здесь,
@@ -61,10 +64,27 @@ public final class ConsoleRenderer {
             return "  взята шашка на " + c.square();
         } else if (event instanceof GameEvent.Promoted p) {
             return "  дамка на " + p.square();
+        } else if (event instanceof GameEvent.MoveUndone u) {
+            return "Отменён ход: " + colorName(u.side()) + ": " + u.move();
         } else if (event instanceof GameEvent.GameFinished f) {
             return "Партия окончена: " + resultText(f.result()) + " (" + reasonText(f.reason()) + ")";
         }
         return event.toString();
+    }
+
+    /**
+     * Турнирная таблица.
+     *
+     * @param table строки таблицы, лучшие сверху
+     * @return текст таблицы
+     */
+    public String standings(List<Tournament.Standing> table) {
+        StringBuilder sb = new StringBuilder(String.format("%-14s %7s %6s %11s %6s%n",
+                "Бот", "Победы", "Ничьи", "Поражения", "Очки"));
+        for (Tournament.Standing s : table) {
+            sb.append(String.format("%-14s %7d %6d %11d %6d%n", s.bot(), s.wins(), s.draws(), s.losses(), s.points()));
+        }
+        return sb.toString().stripTrailing();
     }
 
     private String resultText(Result result) {
