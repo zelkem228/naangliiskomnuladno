@@ -8,6 +8,8 @@ public final class Bots {
     }
 
     /**
+     * Новый бот.
+     *
      * @param kind    {@code random}, {@code minimax} или {@code parallel}
      * @param depth   глубина перебора (для минимакса и параллельного)
      * @param threads число потоков (для параллельного)

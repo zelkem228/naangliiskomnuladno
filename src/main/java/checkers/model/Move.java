@@ -25,6 +25,8 @@ public record Move(List<Square> path, List<Square> captured, boolean promotes) {
     }
 
     /**
+     * Клетка, с которой пошла шашка.
+     *
      * @return клетка, с которой пошла шашка
      */
     public Square from() {
@@ -32,6 +34,8 @@ public record Move(List<Square> path, List<Square> captured, boolean promotes) {
     }
 
     /**
+     * Клетка, на которой шашка остановилась.
+     *
      * @return клетка, на которой шашка остановилась
      */
     public Square to() {
@@ -39,6 +43,8 @@ public record Move(List<Square> path, List<Square> captured, boolean promotes) {
     }
 
     /**
+     * {@code true}, если ход — взятие.
+     *
      * @return {@code true}, если ход — взятие
      */
     public boolean isCapture() {

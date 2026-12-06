@@ -41,6 +41,8 @@ public final class Tournament {
      */
     public record MatchResult(String white, String black, Result result, int plies) {
         /**
+         * Имя победителя, если он есть.
+         *
          * @return имя победителя, если он есть
          */
         public Optional<String> winner() {
@@ -62,6 +64,8 @@ public final class Tournament {
      */
     public record Standing(String bot, int wins, int draws, int losses) {
         /**
+         * Очки: победа 2, ничья 1.
+         *
          * @return очки: победа 2, ничья 1
          */
         public int points() {
@@ -74,6 +78,8 @@ public final class Tournament {
     private final int maxPlies;
 
     /**
+     * Создаёт турнир.
+     *
      * @param rulesName имя правил, см. {@link RuleSets}
      * @param seed      зерно турнира
      * @param maxPlies  лимит полуходов в партии

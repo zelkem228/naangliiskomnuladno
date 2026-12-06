@@ -12,6 +12,10 @@ import java.util.List;
  */
 public final class RandomBot implements Bot {
 
+    /** Создаёт случайного бота. */
+    public RandomBot() {
+    }
+
     @Override
     public String name() {
         return "random";

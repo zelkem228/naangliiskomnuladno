@@ -10,6 +10,10 @@ import java.util.List;
  * для чтения человеком и для проверки целостности файла.
  */
 public class GameDto {
+    /** Пустой конструктор нужен Jackson. */
+    public GameDto() {
+    }
+
     /** Имя набора правил, например {@code russian}. */
     public String rules;
     /** Зерно генератора случайных чисел. */

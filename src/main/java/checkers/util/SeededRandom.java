@@ -9,9 +9,12 @@ import java.util.concurrent.atomic.AtomicLong;
  * шагов состояние восстанавливается без потерь (нужно для сохранения партии).
  */
 public final class SeededRandom extends Random {
+    /** Версия сериализации (класс наследует Serializable от Random). */
     private static final long serialVersionUID = 1L;
 
+    /** Зерно, с которым создан генератор. */
     private final long seed;
+    /** Сколько раз генератор сделал шаг. */
     private final AtomicLong steps = new AtomicLong();
 
     /**
@@ -44,6 +47,8 @@ public final class SeededRandom extends Random {
     }
 
     /**
+     * Зерно.
+     *
      * @return зерно
      */
     public long seed() {
@@ -51,6 +56,8 @@ public final class SeededRandom extends Random {
     }
 
     /**
+     * Сколько раз генератор делал шаг.
+     *
      * @return сколько раз генератор делал шаг
      */
     public long steps() {

@@ -28,6 +28,8 @@ public final class Position {
     }
 
     /**
+     * Сторона, которая ходит.
+     *
      * @return сторона, которая ходит
      */
     public Color side() {
@@ -35,6 +37,8 @@ public final class Position {
     }
 
     /**
+     * Сторона доски.
+     *
      * @return сторона доски
      */
     public int size() {
@@ -42,6 +46,8 @@ public final class Position {
     }
 
     /**
+     * {@code true}, если клетка на доске.
+     *
      * @param square клетка
      * @return {@code true}, если клетка на доске
      */
@@ -50,6 +56,8 @@ public final class Position {
     }
 
     /**
+     * Шашка в клетке или {@code null}.
+     *
      * @param square клетка на доске
      * @return шашка в клетке или {@code null}
      */
@@ -58,6 +66,8 @@ public final class Position {
     }
 
     /**
+     * Все клетки доски.
+     *
      * @return все клетки доски
      */
     public Stream<Square> squares() {
@@ -65,6 +75,8 @@ public final class Position {
     }
 
     /**
+     * Клетки с шашками этого цвета.
+     *
      * @param color цвет
      * @return клетки с шашками этого цвета
      */
@@ -73,6 +85,8 @@ public final class Position {
     }
 
     /**
+     * Копия доски (можно менять).
+     *
      * @return копия доски (можно менять)
      */
     public Board boardCopy() {
@@ -101,6 +115,8 @@ public final class Position {
     }
 
     /**
+     * Запись расстановки, см. {@link Board#rows()}.
+     *
      * @return запись расстановки, см. {@link Board#rows()}
      */
     public List<String> rows() {

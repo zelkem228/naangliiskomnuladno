@@ -33,6 +33,8 @@ public class MinimaxBot implements Bot {
     private final AtomicLong nodes = new AtomicLong();
 
     /**
+     * Создаёт бота с перебором на заданную глубину.
+     *
      * @param depth глубина перебора в полуходах, не меньше 1
      */
     public MinimaxBot(int depth) {
@@ -48,6 +50,8 @@ public class MinimaxBot implements Bot {
     }
 
     /**
+     * Глубина перебора.
+     *
      * @return глубина перебора
      */
     public int depth() {
@@ -55,6 +59,8 @@ public class MinimaxBot implements Bot {
     }
 
     /**
+     * Сколько позиций бот просмотрел за всё время (счётчик атомарный: его.
+     *
      * @return сколько позиций бот просмотрел за всё время (счётчик атомарный: его
      *         безопасно увеличивать из нескольких потоков)
      */

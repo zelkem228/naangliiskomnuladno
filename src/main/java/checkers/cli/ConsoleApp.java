@@ -40,6 +40,8 @@ public final class ConsoleApp {
     private final ConsoleRenderer view = new ConsoleRenderer();
 
     /**
+     * Создаёт приложение с заданными вводом и выводом.
+     *
      * @param in  откуда читать команды
      * @param out куда писать
      */

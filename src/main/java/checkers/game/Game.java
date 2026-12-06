@@ -89,6 +89,8 @@ public final class Game {
     }
 
     /**
+     * Правила партии.
+     *
      * @return правила партии
      */
     public RuleSet rules() {
@@ -96,6 +98,8 @@ public final class Game {
     }
 
     /**
+     * Текущая позиция.
+     *
      * @return текущая позиция
      */
     public Position position() {
@@ -103,6 +107,8 @@ public final class Game {
     }
 
     /**
+     * Позиция, с которой началась партия.
+     *
      * @return позиция, с которой началась партия
      */
     public Position startPosition() {
@@ -110,6 +116,8 @@ public final class Game {
     }
 
     /**
+     * Сторона, которая ходит.
+     *
      * @return сторона, которая ходит
      */
     public Color sideToMove() {
@@ -117,6 +125,8 @@ public final class Game {
     }
 
     /**
+     * Генератор случайных чисел партии (единственный источник случайности).
+     *
      * @return генератор случайных чисел партии (единственный источник случайности)
      */
     public SeededRandom random() {
@@ -124,6 +134,8 @@ public final class Game {
     }
 
     /**
+     * Итог партии или {@link Result#ONGOING}.
+     *
      * @return итог партии или {@link Result#ONGOING}
      */
     public Result result() {
@@ -131,6 +143,8 @@ public final class Game {
     }
 
     /**
+     * Причина окончания или {@link EndReason#NONE}.
+     *
      * @return причина окончания или {@link EndReason#NONE}
      */
     public EndReason endReason() {
@@ -138,6 +152,8 @@ public final class Game {
     }
 
     /**
+     * {@code true}, если партия окончена.
+     *
      * @return {@code true}, если партия окончена
      */
     public boolean isOver() {
@@ -145,6 +161,8 @@ public final class Game {
     }
 
     /**
+     * Сделанные ходы по порядку (только для чтения).
+     *
      * @return сделанные ходы по порядку (только для чтения)
      */
     public List<Move> journal() {
@@ -152,6 +170,8 @@ public final class Game {
     }
 
     /**
+     * Последний сделанный ход, если он есть.
+     *
      * @return последний сделанный ход, если он есть
      */
     public Optional<Move> lastMove() {
@@ -159,6 +179,8 @@ public final class Game {
     }
 
     /**
+     * Допустимые ходы; пусто, если партия окончена.
+     *
      * @return допустимые ходы; пусто, если партия окончена
      */
     public List<Move> legalMoves() {

@@ -17,6 +17,10 @@ import java.util.List;
  */
 public final class ConsoleRenderer {
 
+    /** Создаёт отрисовщик (состояния у него нет). */
+    public ConsoleRenderer() {
+    }
+
     /**
      * Рисует доску с координатами. Символы: w/W — белые простая/дамка, b/B — чёрные,
      * точка — пустая тёмная клетка.
@@ -44,6 +48,8 @@ public final class ConsoleRenderer {
     }
 
     /**
+     * Название стороны по-русски.
+     *
      * @param color цвет
      * @return название стороны по-русски
      */

@@ -7,9 +7,13 @@ import java.util.Arrays;
  * У каждой шашки есть символ для текстовой записи позиции: w, W, b, B.
  */
 public enum Piece {
+    /** Белая простая шашка. */
     WHITE_MAN(Color.WHITE, false, 'w'),
+    /** Белая дамка. */
     WHITE_KING(Color.WHITE, true, 'W'),
+    /** Чёрная простая шашка. */
     BLACK_MAN(Color.BLACK, false, 'b'),
+    /** Чёрная дамка. */
     BLACK_KING(Color.BLACK, true, 'B');
 
     private final Color color;
@@ -23,6 +27,8 @@ public enum Piece {
     }
 
     /**
+     * Цвет шашки.
+     *
      * @return цвет шашки
      */
     public Color color() {
@@ -30,6 +36,8 @@ public enum Piece {
     }
 
     /**
+     * {@code true}, если это дамка.
+     *
      * @return {@code true}, если это дамка
      */
     public boolean isKing() {
@@ -37,6 +45,8 @@ public enum Piece {
     }
 
     /**
+     * Символ шашки в текстовой записи позиции.
+     *
      * @return символ шашки в текстовой записи позиции
      */
     public char symbol() {

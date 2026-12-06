@@ -85,6 +85,8 @@ public final class GameStorage {
     }
 
     /**
+     * JSON-текст.
+     *
      * @param game партия
      * @return JSON-текст
      * @throws IOException если сериализация не удалась
@@ -94,6 +96,8 @@ public final class GameStorage {
     }
 
     /**
+     * Восстановленная партия.
+     *
      * @param json JSON-текст
      * @return восстановленная партия
      * @throws IOException если JSON некорректен или сохранение повреждено

@@ -10,6 +10,8 @@ public final class Main {
     }
 
     /**
+     * Запускает консольное приложение и завершает программу с его кодом возврата.
+     *
      * @param args аргументы, см. {@link ConsoleApp#run(String[])}
      */
     public static void main(String[] args) {

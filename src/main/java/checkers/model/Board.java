@@ -26,6 +26,8 @@ public final class Board {
     }
 
     /**
+     * Сторона доски.
+     *
      * @return сторона доски
      */
     public int size() {
@@ -33,6 +35,8 @@ public final class Board {
     }
 
     /**
+     * {@code true}, если клетка лежит на доске.
+     *
      * @param square клетка
      * @return {@code true}, если клетка лежит на доске
      */
@@ -41,6 +45,8 @@ public final class Board {
     }
 
     /**
+     * Шашка в клетке или {@code null}.
+     *
      * @param square клетка на доске
      * @return шашка в клетке или {@code null}
      */
@@ -63,6 +69,8 @@ public final class Board {
     }
 
     /**
+     * Независимая копия доски.
+     *
      * @return независимая копия доски
      */
     public Board copy() {
@@ -70,6 +78,8 @@ public final class Board {
     }
 
     /**
+     * Все клетки доски (см. {@link Grid#squares()}).
+     *
      * @return все клетки доски (см. {@link Grid#squares()})
      */
     public Stream<Square> squares() {
@@ -77,6 +87,8 @@ public final class Board {
     }
 
     /**
+     * Клетки, на которых стоят шашки этого цвета.
+     *
      * @param color цвет
      * @return клетки, на которых стоят шашки этого цвета
      */
@@ -88,6 +100,8 @@ public final class Board {
     }
 
     /**
+     * Число шашек этого цвета.
+     *
      * @param color цвет
      * @return число шашек этого цвета
      */

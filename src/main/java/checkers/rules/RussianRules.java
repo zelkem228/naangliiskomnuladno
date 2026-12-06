@@ -13,6 +13,10 @@ import java.util.List;
  */
 public class RussianRules implements RuleSet {
 
+    /** Создаёт набор русских правил. */
+    public RussianRules() {
+    }
+
     @Override
     public String name() {
         return "russian";

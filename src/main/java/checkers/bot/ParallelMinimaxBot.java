@@ -30,6 +30,8 @@ public class ParallelMinimaxBot extends MinimaxBot {
     private final int threads;
 
     /**
+     * Создаёт параллельного бота.
+     *
      * @param depth   глубина перебора, не меньше 1
      * @param threads число потоков, не меньше 1
      */

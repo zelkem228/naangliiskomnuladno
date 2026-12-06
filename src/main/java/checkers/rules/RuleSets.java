@@ -23,6 +23,8 @@ public final class RuleSets {
     }
 
     /**
+     * Новый набор правил.
+     *
      * @param name имя правил, например {@code russian}
      * @return новый набор правил
      * @throws IllegalArgumentException если такого набора нет
@@ -36,6 +38,8 @@ public final class RuleSets {
     }
 
     /**
+     * Имена всех известных правил.
+     *
      * @return имена всех известных правил
      */
     public static Set<String> names() {

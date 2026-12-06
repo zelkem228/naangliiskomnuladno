@@ -13,6 +13,10 @@ import java.util.List;
  */
 public class InternationalRules implements RuleSet {
 
+    /** Создаёт набор международных правил. */
+    public InternationalRules() {
+    }
+
     @Override
     public String name() {
         return "international";

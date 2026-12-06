@@ -31,6 +31,8 @@ public class Grid<T> {
     }
 
     /**
+     * Сторона квадрата.
+     *
      * @return сторона квадрата
      */
     public int size() {
@@ -38,6 +40,8 @@ public class Grid<T> {
     }
 
     /**
+     * {@code true}, если клетка лежит в пределах сетки.
+     *
      * @param square клетка
      * @return {@code true}, если клетка лежит в пределах сетки
      */
@@ -46,6 +50,8 @@ public class Grid<T> {
     }
 
     /**
+     * Значение в клетке или {@code null}.
+     *
      * @param square клетка внутри сетки
      * @return значение в клетке или {@code null}
      * @throws IndexOutOfBoundsException если клетка вне сетки
@@ -66,6 +72,8 @@ public class Grid<T> {
     }
 
     /**
+     * Независимая копия сетки.
+     *
      * @return независимая копия сетки
      */
     public Grid<T> copy() {

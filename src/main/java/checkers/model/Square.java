@@ -21,6 +21,8 @@ public record Square(int row, int col) {
     }
 
     /**
+     * {@code true}, если клетка тёмная (только на них стоят шашки).
+     *
      * @return {@code true}, если клетка тёмная (только на них стоят шашки)
      */
     public boolean isDark() {
@@ -55,6 +57,8 @@ public record Square(int row, int col) {
     }
 
     /**
+     * Запись клетки вида {@code c3}.
+     *
      * @return запись клетки вида {@code c3}
      */
     @Override

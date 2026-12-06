@@ -12,6 +12,8 @@ import checkers.model.Move;
 public interface Bot {
 
     /**
+     * Название бота для журнала и турнирной таблицы.
+     *
      * @return название бота для журнала и турнирной таблицы
      */
     String name();
