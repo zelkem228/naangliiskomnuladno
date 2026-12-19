@@ -22,12 +22,6 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
-/**
- * Проверка требования «механика не печатает в консоль»: всё, что умеет библиотека
- * (партии, боты, перебор в потоках, турнир, сохранение, журнал, отмена), выполняется
- * без единой записанной строки в System.out и System.err.
- */
 class NoConsoleOutputTest {
 
     @Test

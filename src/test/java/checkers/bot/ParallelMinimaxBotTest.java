@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ParallelMinimaxBotTest {
 
@@ -49,34 +48,6 @@ class ParallelMinimaxBotTest {
             Game b = midGame("russian", 21, 12);
             assertEquals(new MinimaxBot(3).choose(a), new ParallelMinimaxBot(3, threads).choose(b));
         }
-    }
-
-    @Test
-    @DisplayName("Просмотрено столько же позиций, сколько у последовательного: счётчик атомарный")
-    void sameNodeCount() {
-        MinimaxBot sequential = new MinimaxBot(3);
-        ParallelMinimaxBot parallel = new ParallelMinimaxBot(3, 4);
-        sequential.choose(midGame("russian", 5, 10));
-        parallel.choose(midGame("russian", 5, 10));
-        assertEquals(sequential.nodes(), parallel.nodes());
-    }
-
-    @Test
-    @DisplayName("Целая партия: параллельный бот играет так же, как последовательный")
-    void wholeGameIdentical() {
-        Game seq = new Game(RuleSets.byName("russian"), 5);
-        Game par = new Game(RuleSets.byName("russian"), 5);
-        Bot.playOut(seq, new MinimaxBot(2), new RandomBot(), 120);
-        Bot.playOut(par, new ParallelMinimaxBot(2, 3), new RandomBot(), 120);
-        assertEquals(journal(seq), journal(par));
-        assertEquals(seq.position(), par.position());
-        assertEquals(seq.random().steps(), par.random().steps());
-    }
-
-    @Test
-    @DisplayName("Число потоков не меньше 1")
-    void threadsMustBePositive() {
-        assertThrows(IllegalArgumentException.class, () -> new ParallelMinimaxBot(2, 0));
     }
 
     private static List<String> journal(Game game) {

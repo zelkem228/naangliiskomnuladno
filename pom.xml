@@ -15,6 +15,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.10.2</junit.version>
         <jackson.version>2.17.1</jackson.version>
+        <!-- Главный класс для exec:java; профиль gui переключает его на графический интерфейс -->
+        <app.main>checkers.cli.Main</app.main>
     </properties>
 
     <dependencies>
@@ -52,9 +54,19 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.2.0</version>
                 <configuration>
-                    <mainClass>checkers.cli.Main</mainClass>
+                    <mainClass>${app.main}</mainClass>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- mvn -q compile exec:java -Pgui  — запуск окна с графическим интерфейсом -->
+        <profile>
+            <id>gui</id>
+            <properties>
+                <app.main>checkers.gui.GuiMain</app.main>
+            </properties>
+        </profile>
+    </profiles>
 </project>

@@ -6,11 +6,6 @@ import checkers.model.Piece;
 import checkers.model.Position;
 import checkers.model.Square;
 
-/**
- * Помощник для тестов: собирает позицию из коротких записей шашек.
- * Запись состоит из символа шашки и клетки: {@code wc3} — белая простая на c3,
- * {@code Bh8} — чёрная дамка на h8.
- */
 public final class Pos {
     private Pos() {
     }

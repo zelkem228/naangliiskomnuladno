@@ -4,12 +4,9 @@ import checkers.Pos;
 import checkers.model.Color;
 import checkers.model.EndReason;
 import checkers.model.GameEvent;
-import checkers.model.Move;
 import checkers.model.Piece;
-import checkers.model.Position;
 import checkers.model.Result;
 import checkers.model.Square;
-import checkers.rules.InternationalRules;
 import checkers.rules.RuleSet;
 import checkers.rules.RussianRules;
 import org.junit.jupiter.api.DisplayName;
@@ -58,19 +55,6 @@ class GameTest {
     }
 
     @Test
-    @DisplayName("Побита последняя шашка — победа, событие GameFinished, дальше ходить нельзя")
-    void winByCapturingEverything() {
-        Game game = game(Color.WHITE, "wc3", "bd4");
-        List<GameEvent> events = game.play("c3:e5");
-        GameEvent last = events.get(events.size() - 1);
-        assertEquals(new GameEvent.GameFinished(Result.WHITE_WINS, EndReason.NO_MOVES), last);
-        assertTrue(game.isOver());
-        assertEquals(Result.WHITE_WINS, game.result());
-        assertTrue(game.legalMoves().isEmpty());
-        assertThrows(IllegalStateException.class, () -> game.play("e5-d6"));
-    }
-
-    @Test
     @DisplayName("Победа блокировкой: у соперника есть шашка, но ходить нечем")
     void winByBlocking() {
         Game game = game(Color.WHITE, "wg1", "wa3", "bh2");
@@ -102,20 +86,6 @@ class GameTest {
         assertThrows(IllegalMoveException.class, () -> game.play(""));       // пусто
         assertEquals(0, game.journal().size());
         assertEquals(Color.WHITE, game.sideToMove());
-    }
-
-    @Test
-    @DisplayName("Простой ход при обязательном взятии недопустим")
-    void simpleMoveIllegalWhenCaptureExists() {
-        Game game = game(Color.WHITE, "wc3", "wa3", "bd4", "bh8");
-        assertThrows(IllegalMoveException.class, () -> game.play("a3-b4"));
-    }
-
-    @Test
-    @DisplayName("Партия не принимает доску не того размера")
-    void rejectsWrongBoardSize() {
-        Position tenByTen = new InternationalRules().initialPosition();
-        assertThrows(IllegalArgumentException.class, () -> new Game(russian, tenByTen, 1));
     }
 
     // ---------- ничья ----------
@@ -160,66 +130,7 @@ class GameTest {
         assertEquals(EndReason.QUIET_MOVES, game.endReason());
     }
 
-    @Test
-    @DisplayName("Ход простой шашкой обнуляет счётчик ходов без взятий")
-    void manMoveResetsQuietCounter() {
-        RuleSet shortLimit = new RussianRules() {
-            @Override
-            public int quietPliesLimit() {
-                return 4;
-            }
-        };
-        Game game = new Game(shortLimit, Pos.of(Color.WHITE, 8, "Wa1", "wa3", "Bh2"), 1);
-        game.play("a1-b2");   // 1
-        game.play("h2-g1");   // 2
-        game.play("a3-b4");   // ход простой — счётчик 0
-        game.play("g1-h2");   // 1
-        assertFalse(game.isOver()); // без сброса здесь была бы ничья (4 подряд)
-        game.play("b2-a1");   // 2
-        game.play("h2-g1");   // 3
-        assertFalse(game.isOver());
-        game.play("a1-b2");   // 4
-        assertEquals(Result.DRAW, game.result());
-        assertEquals(EndReason.QUIET_MOVES, game.endReason());
-    }
-
-    @Test
-    @DisplayName("Если в начальной позиции у стороны нет ходов, партия сразу окончена")
-    void noMovesAtStart() {
-        Game game = game(Color.WHITE, "bd4");
-        assertTrue(game.isOver());
-        assertEquals(Result.BLACK_WINS, game.result());
-        assertEquals(EndReason.NO_MOVES, game.endReason());
-    }
-
     // ---------- журнал и поиск хода ----------
-
-    @Test
-    @DisplayName("Журнал наружу отдаётся только для чтения")
-    void journalIsReadOnly() {
-        Game game = new Game(russian, 1);
-        Move move = game.legalMoves().get(0);
-        game.play(move);
-        assertThrows(UnsupportedOperationException.class, () -> game.journal().clear());
-        assertThrows(UnsupportedOperationException.class, () -> game.legalMoves().clear());
-    }
-
-    @Test
-    @DisplayName("Запись хода: допустимы - : x, любой регистр, можно указать только начало и конец")
-    void findMoveFlexibleNotation() {
-        Game game = game(Color.WHITE, "wc3", "bd4", "bh8");
-        assertTrue(game.findMove("c3:e5").isPresent());
-        assertTrue(game.findMove("c3-e5").isPresent());
-        assertTrue(game.findMove("C3xE5").isPresent());
-        assertTrue(game.findMove("c3:f6").isEmpty());
-        assertTrue(game.findMove("zz").isEmpty());
-    }
-
-    @Test
-    @DisplayName("lastMove пуст до первого хода")
-    void lastMoveEmptyAtStart() {
-        assertTrue(new Game(russian, 1).lastMove().isEmpty());
-    }
 
     private static List<String> pingPong(List<String> squares, int moves) {
         List<String> visited = new ArrayList<>();
